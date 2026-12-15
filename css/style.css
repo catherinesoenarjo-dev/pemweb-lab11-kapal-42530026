@@ -43,3 +43,34 @@ body { font-family: sans-serif; background: #0f172a; color: #f8fafc; padding: 20
 .hidden { display: none !important; }
 .modal-card { background: #1e293b; padding: 28px; border-radius: 12px; text-align: center; max-width: 400px; border: 1px solid #38bdf8; }
 .modal-card p { margin: 12px 0 20px 0; color: #cbd5e1; }
+
+/* Tambahan CSS */
+.fitur-tambahan {
+    max-width: 700px;
+    margin: 15px auto;
+    padding: 16px;
+    background: #1e293b;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.fitur-tambahan h3 {
+    margin-bottom: 10px;
+}
+
+.fitur-tambahan p {
+    margin: 6px 0;
+}
+
+#status-kpl {
+    padding-left: 20px;
+}
+
+#status-kpl li {
+    margin: 6px 0;
+}
+
+.sunk {
+    text-decoration: line-through;
+    color: #ef4444;
+}
