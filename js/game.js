@@ -10,6 +10,7 @@ const resultModalEl = document.querySelector('#result-modal');
 const totalTembakEl = document.querySelector('#total-tembak');
 const totalKenaEl = document.querySelector('#total-kena');
 const akurasiEl = document.querySelector('#akurasi');
+const statusKplEl = document.querySelectorAll('#status-kpl li');
 
 // Konfigurasi Armada Kapal (Array of Objects ES6+)
 const FLEET_CONFIG = [
@@ -108,10 +109,31 @@ const updateStatistics = () => {
     akurasiEl.textContent = akurasi.toFixed(1) + '%';
 };
 
+//fitur 3
+const updateShipStatus = () => {
+    statusKplEl.forEach(item => {
+        const shipName = item.dataset.kpl;
+
+        const jenisKpl = state.botMatrix.flat().filter(
+            cell => cell && cell.shipName === shipName
+        );
+
+        const tenggelam = jenisKpl.length > 0 &&
+            jenisKpl.every(part => part.hit);
+
+        if (tenggelam) {
+            item.classList.add('sunk');
+        } else {
+            item.classList.remove('sunk');
+        }
+    });
+};
+
 const updateScoreboard = () => {
   playerHpEl.textContent = state.playerHp;
   botHpEl.textContent = state.botHp;
   updateStatistics();
+  updateShipStatus();
 };
 
 const showGameOverModal = (isPlayerWin) => {
@@ -193,6 +215,7 @@ boardBotEl.addEventListener('click', (event) => {
 
   const targetShip = state.botMatrix[r][c];
   if (targetShip) {
+    targetShip.hit = true;
     state.botHp--;
     renderAttackEffect(cell, true);
     addBattleLog(`ANDA MENEMBAK (${r + 1}, ${c + 1}) -> HIT! Mengenai kapal musuh!`);
