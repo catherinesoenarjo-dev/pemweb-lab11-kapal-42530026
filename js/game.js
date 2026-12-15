@@ -7,6 +7,9 @@ const botHpEl       = document.querySelector('#bot-hp');
 const turnStatusEl  = document.querySelector('#turn-indicator');
 const battleLogEl   = document.querySelector('#battle-log');
 const resultModalEl = document.querySelector('#result-modal');
+const totalTembakEl = document.querySelector('#total-tembak');
+const totalKenaEl = document.querySelector('#total-kena');
+const akurasiEl = document.querySelector('#akurasi');
 
 // Konfigurasi Armada Kapal (Array of Objects ES6+)
 const FLEET_CONFIG = [
@@ -91,9 +94,24 @@ const addBattleLog = (message) => {
   battleLogEl.prepend(li);
 };
 
+//fitur 1
+const updateStatistics = () => {
+    const totalTembak = state.botShots.flat().filter(shot => shot).length;
+    const totalKena = 11 - state.botHp;
+
+    const akurasi = totalTembak === 0
+        ? 0
+        : (totalKena / totalTembak) * 100;
+
+    totalTembakEl.textContent = totalTembak;
+    totalKenaEl.textContent = totalKena;
+    akurasiEl.textContent = akurasi.toFixed(1) + '%';
+};
+
 const updateScoreboard = () => {
   playerHpEl.textContent = state.playerHp;
   botHpEl.textContent = state.botHp;
+  updateStatistics();
 };
 
 const showGameOverModal = (isPlayerWin) => {
